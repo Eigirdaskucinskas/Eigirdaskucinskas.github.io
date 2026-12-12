@@ -1,0 +1,341 @@
+/* =====================================================
+   custom.css – įkelti PO main.css kiekviename HTML faile
+   ===================================================== */
+@import url('https://fonts.googleapis.com/css2?family=Lora:wght@400;600;700&family=Nunito:wght@300;400;600;700&display=swap');
+
+/* =====================================================
+   1. TIPOGRAFIJA (šriftai, antraštės, pastraipos, nuorodos)
+   ===================================================== */
+:root {
+  --default-font: "Nunito", system-ui, sans-serif;   /* pagrindinis tekstas */
+  --heading-font: "Lora", serif;                     /* antraštės */
+  --heading-color: #ffd166;                          /* antraščių spalva (auksinė) */
+  --default-color: #e7f2f7;                          /* šviesus tekstas ant tamsaus fono = geras kontrastas */
+}
+
+/* Antraštės h1–h6: skirtingi dydžiai, storiai, spalvos */
+h1 { font-size: 2.8rem; font-weight: 700; letter-spacing: 1px; }
+h2 { font-size: 2.2rem; font-weight: 600; }
+h3 { font-size: 1.6rem; font-weight: 600; color: #7fd1ff; }
+h4 { font-size: 1.25rem; font-weight: 600; color: #a8dadc; }
+h5 { font-size: 1.05rem; font-weight: 400; color: #cfd8dc; font-style: italic; }
+h6 { font-size: .9rem; font-weight: 700; text-transform: uppercase; letter-spacing: 2px; }
+
+/* Pastraipos */
+p {
+  font-size: 1.05rem;
+  line-height: 1.8;
+  letter-spacing: .2px;
+  color: #d6e6ef;
+  margin-bottom: 1.2rem;
+}
+
+/* Nuorodos tekste ir poraštėje (hover ir active) */
+p a, .credits a {
+  color: #ffd166;
+  text-decoration: underline dotted;
+  text-underline-offset: 4px;
+}
+p a:hover, .credits a:hover {
+  color: #ffffff;
+  text-decoration: underline solid;
+}
+p a:active, .credits a:active {
+  color: #ff6b6b;
+}
+
+/* =====================================================
+   2. MYGTUKAI (+ :hover, :active)
+   ===================================================== */
+.btn, .btn-ghost {
+  border-radius: 30px !important;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-weight: 700;
+  transition: transform .2s, box-shadow .2s;
+}
+.btn:hover, .btn-ghost:hover {
+  transform: translateY(-3px) !important;
+  box-shadow: 0 8px 20px rgba(255, 209, 102, .35) !important;
+}
+.btn:active, .btn-ghost:active {
+  transform: translateY(0) scale(.95) !important;
+  box-shadow: none !important;
+}
+.btn:disabled {
+  opacity: .4;
+  cursor: not-allowed;
+}
+
+/* =====================================================
+   3. TARPAI (margin / padding) ir TURINIO BLOKŲ IŠVAIZDA
+   ===================================================== */
+/* „Apie“, „Patirtis“, „Portfelis“ skiltys */
+.about, .resume, .portfolio {
+  padding: 90px 0 50px;
+  margin-bottom: 30px;
+}
+.about .section-title, .resume .section-title, .portfolio .section-title {
+  padding-bottom: 40px;
+}
+.resume .resume-item { margin-bottom: 2rem; padding: 1.5rem 2rem; }
+.portfolio .portfolio-card { margin-bottom: 40px; }
+
+/* Blokų kraštinės, užapvalinimai, šešėliai kiekvienoje skiltyje */
+.hero .hero-image .image-wrapper img,
+.about .profile-figure .profile-photo,
+.resume .resume-item,
+.portfolio .portfolio-card,
+.contact .info-box,
+.contact .contact-form {
+  border: 2px solid rgba(255, 209, 102, .35);
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .45);
+}
+.services table {
+  border-collapse: collapse;
+  max-width: 100%;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .45);
+}
+
+/* =====================================================
+   4. DVI KOMPONENTAI: navigacijos juosta ir progreso juostos
+   ===================================================== */
+/* 4a. Navigacijos juosta (fonas, apatinė kraštinė, šešėlis) */
+header.header {
+  background-color: rgba(8, 20, 28, .95);
+  border-bottom: 3px solid var(--accent-color);
+  box-shadow: 0 4px 18px rgba(0, 0, 0, .5);
+}
+
+/* 4b. Progreso juostos (aukštis, gradientas, užapvalinimas, šešėlis) */
+.skills .skill-box .progress,
+.resume .skill-item .progress {
+  height: 14px;
+  background-color: rgba(255, 255, 255, .12);
+  border-radius: 20px;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, .4);
+}
+.skills .skill-box .progress .progress-bar,
+.resume .skill-item .progress .progress-bar {
+  background: linear-gradient(90deg, #1387c1, #ffd166);
+  border-radius: 20px;
+}
+
+/* =====================================================
+   5. SĄRAŠAI IR LENTELĖ (services.html)
+   ===================================================== */
+/* Numeruotas sąrašas su skaitikliu (counter) */
+.services ol { list-style: none; counter-reset: zingsnis; padding-left: 0; }
+.services ol li { counter-increment: zingsnis; margin-bottom: 10px; }
+.services ol li::before {
+  content: counter(zingsnis);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  margin-right: 10px;
+  border-radius: 50%;
+  background: var(--accent-color);
+  color: #fff;
+  font-weight: 700;
+}
+
+/* Nenumeruotas sąrašas su savu žymekliu (pseudo-elementas) */
+.services ul { list-style: none; padding-left: 0; }
+.services ul li { margin-bottom: 6px; }
+.services ul li::before {
+  content: "▶";
+  color: #ffd166;
+  font-size: .7em;
+  margin-right: 8px;
+}
+
+/* Įdėtas (nested) sąrašas – kitoks stilius */
+.services ul ul {
+  margin-top: 6px;
+  padding-left: 24px;
+  border-left: 2px dashed var(--accent-color);
+}
+.services ul ul li { font-size: .95rem; color: #9ad1ff; }
+.services ul ul li::before { content: "–"; color: #7fd1ff; font-size: 1em; }
+
+/* Lentelė */
+.services table,
+.services th,
+.services td { border: 1px solid rgba(255, 255, 255, .2); }
+
+.services th {                       /* antraštinė eilutė */
+  background: var(--accent-color);
+  color: #fff;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-size: .9rem;
+}
+.services th, .services td {         /* vienodi tarpai + centravimas */
+  padding: 14px 18px;
+  text-align: center;
+  vertical-align: middle;
+}
+.services tr:nth-child(odd) td  { background: rgba(19, 135, 193, .08); }   /* „zebra“ */
+.services tr:nth-child(even) td { background: rgba(255, 255, 255, .06); }
+.services tr:hover td           { background: rgba(19, 135, 193, .35); }   /* hover */
+
+/* =====================================================
+   6. ANIMACIJOS
+   ===================================================== */
+/* 6.1 „Paslaugos“: animuotas gradientinis fonas */
+section.services {
+  background: linear-gradient(-45deg, #0b1f2a, #0d3b66, #0e6a9c, #0b1f2a);
+  background-size: 400% 400%;
+  animation: gradientas 12s ease infinite;
+}
+@keyframes gradientas {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* 6.2 „Apie“: CSS figūros su animacijomis */
+.about-shapes {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 70px;
+  padding: 40px 0;
+}
+.shape-circle {                      /* sukasi */
+  width: 70px; height: 70px;
+  border-radius: 50%;
+  background: conic-gradient(#1387c1, #ffd166, #1387c1);
+  animation: sukimas 4s linear infinite;
+}
+.shape-triangle {                    /* didėja / mažėja */
+  width: 0; height: 0;
+  border-left: 40px solid transparent;
+  border-right: 40px solid transparent;
+  border-bottom: 70px solid #ffd166;
+  animation: didejimas 2s ease-in-out infinite alternate;
+}
+.shape-square {                      /* juda aukštyn / žemyn */
+  width: 60px; height: 60px;
+  border-radius: 8px;
+  background: #1387c1;
+  animation: judejimas 3s ease-in-out infinite;
+}
+@keyframes sukimas   { to { transform: rotate(360deg); } }
+@keyframes didejimas { from { transform: scale(1); } to { transform: scale(1.5); } }
+@keyframes judejimas { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-25px); } }
+
+/* =====================================================
+   7. ĮGŪDŽIŲ LENTA (igudziai.html) – Flexbox / Grid
+   ===================================================== */
+/* Lygio, XP ir rango informacija */
+.xp-info, .xp-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  justify-content: center;
+  margin-bottom: 30px;
+}
+.xp-info-item, .xp-stat {
+  flex: 1 1 180px;
+  max-width: 260px;
+  padding: 20px;
+  text-align: center;
+  background: var(--surface-color);
+  border: 2px solid rgba(255, 209, 102, .35);
+  border-radius: 16px;
+}
+.xp-info-item span, .xp-stat span { display: block; font-size: .9rem; opacity: .8; }
+.xp-info-item strong, .xp-stat strong { display: block; font-size: 1.8rem; color: #ffd166; }
+
+/* Progreso juosta iki kito lygio */
+.xp-progress { max-width: 700px; margin: 0 auto 40px; }
+.xp-progress p { margin-bottom: 8px; text-align: center; }
+.xp-bar { height: 18px; background: rgba(255, 255, 255, .12); border-radius: 20px; overflow: hidden; }
+.xp-bar-fill { height: 100%; background: linear-gradient(90deg, #1387c1, #ffd166); border-radius: 20px; }
+
+/* Kanban lenta: 3 stulpeliai */
+.kanban {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-bottom: 40px;
+}
+.kanban-column {
+  padding: 20px;
+  background: rgba(255, 255, 255, .04);
+  border-radius: 16px;
+  border-top: 4px solid var(--accent-color);
+}
+.kanban-column.mokomasi { border-top-color: #ffd166; }
+.kanban-column.atlikta  { border-top-color: #2ecc71; }
+.kanban-column h3 { text-align: center; margin-bottom: 20px; }
+
+.kanban-card {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 14px 16px;
+  margin-bottom: 14px;
+  background: var(--surface-color);
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, .4);
+}
+.kanban-card h4 { margin: 0; font-size: 1.1rem; }
+.kanban-card p { margin: 0; font-size: .9rem; }
+.xp-badge {
+  align-self: flex-start;
+  padding: 2px 12px;
+  border-radius: 20px;
+  background: #ffd166;
+  color: #101a20;
+  font-weight: 700;
+  font-size: .85rem;
+}
+@media (max-width: 768px) {
+  .kanban { grid-template-columns: 1fr; }
+}
+
+/* =====================================================
+   8. KONTAKTŲ FORMA (contact.html)
+   ===================================================== */
+.contact .contact-form .error-text {
+  display: block;
+  min-height: 1.2em;
+  margin-top: 4px;
+  font-size: .85rem;
+  color: #ff8a8a;
+}
+.contact .contact-form .form-control.klaida {   /* klaida */
+  border-color: #ff6b6b;
+  box-shadow: 0 0 0 2px rgba(255, 107, 107, .35);
+}
+.contact .contact-form .form-control.tinka {    /* teisingai */
+  border-color: #2ecc71;
+}
+.contact .contact-form .form-label { font-size: .9rem; margin-bottom: 4px; }
+.contact .contact-form .form-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.contact .contact-form .btn.btn-clear {
+  background: transparent;
+  border: 2px solid var(--accent-color);
+  color: var(--accent-color);
+}
+.rezultatas {
+  margin-top: 24px;
+  padding: 16px 20px;
+  background: rgba(255, 255, 255, .06);
+  border-left: 4px solid #ffd166;
+  border-radius: 8px;
+  font-style: italic;
+}
+.rezultatas:empty { display: none; }
+.rezultatas p { margin: 0 0 6px; }
